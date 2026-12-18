@@ -17,7 +17,7 @@ Install golang from https://golang.org/doc/install
 Clone the PeerSwap repository and build the plugin
 
 ```bash
-git clone https://github.com/ElementsProject/peerswap.git
+git clone https://github.com/Sticksimsai/peerswap.git
 cd peerswap
 make cln-release
 ```

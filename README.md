@@ -1,10 +1,16 @@
 > [!NOTE]
-> **This repository is a community continuation of PeerSwap.**
+> **This repository is the community continuation of PeerSwap.**
 >
-> It is an independent copy of [ElementsProject/peerswap](https://github.com/ElementsProject/peerswap) with its full history, maintained by the community under the original MIT license. It is not run by, endorsed by, or affiliated with Blockstream or the original PeerSwap maintainers. The upstream retirement notice below is kept as published, and its warnings about unfixed issues that can put funds at risk still apply to this code.
+> The original maintainers are retiring their version on April 30, 2027. Development continues here, from the same code and full history, under the original MIT license. This project is not run by, endorsed by, or affiliated with Blockstream or the original PeerSwap maintainers.
+>
+> Project site: https://peerswap-community.onrender.com
+>
+> [![CI](https://github.com/Sticksimsai/peerswap/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Sticksimsai/peerswap/actions/workflows/ci.yml)
+>
+> The notice below is from the original maintainers and is kept as published. Its warnings still apply to this code: issues reported to them after v7.0.2, some of which can put funds at risk, have not been fixed here yet. Use small balances, or signet and testnet.
 
 > [!WARNING]
-> **PeerSwap will reach end of life on April 30, 2027.**
+> **Notice from the original maintainers (December 2026): PeerSwap will reach end of life on April 30, 2027.**
 >
 > PeerSwap does peer-to-peer atomic swaps that rebalance Lightning channels using on-chain bitcoin or LBTC. We have decided to retire PeerSwap and focus on other Lightning infrastructure. Because PeerSwap handles real funds, we are winding it down carefully rather than just letting development stop.
 >
@@ -80,6 +86,8 @@ PeerSwap allows two different types of swaps:
 We have a detailed [Spec-draft](./docs/peer-protocol.md) available for review and reimplementation.
 
 ## Get Involved
+To work on this continuation, open an issue or pull request in this repository. The Discord and Twitter account below belong to the original project.
+
 Join our Discord to meet other PeerSwap node operators, for support, or to get involved with development as we work toward adding more features and usability improvements.
 
 <a href="https://discord.gg/wpNv3PG8G2" rel="some text">![Peerswap Discord](https://discordapp.com/api/guilds/905126649224388629/widget.png?style=banner2)</a>

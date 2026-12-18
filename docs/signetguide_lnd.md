@@ -211,7 +211,7 @@ export PATH=$PATH:/usr/local/go/bin
 Clone into the PeerSwap repository and build
 
 ```bash
-git clone git@github.com:elementsproject/peerswap.git && \
+git clone https://github.com/Sticksimsai/peerswap.git && \
 cd peerswap && \
 make lnd-release
 ```

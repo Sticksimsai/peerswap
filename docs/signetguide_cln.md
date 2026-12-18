@@ -161,7 +161,7 @@ export PATH=$PATH:/usr/local/go/bin
 Clone into the PeerSwap repository and build the plugin
 
 ```bash
-git clone git@github.com:elementsproject/peerswap.git && \
+git clone https://github.com/Sticksimsai/peerswap.git && \
 cd peerswap && \
 make cln-release
 ```

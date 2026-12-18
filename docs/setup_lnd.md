@@ -17,7 +17,7 @@ Install golang from https://golang.org/doc/install
 Clone the repository and build PeerSwap
 
 ```bash
-git clone https://github.com/ElementsProject/peerswap.git && \
+git clone https://github.com/Sticksimsai/peerswap.git && \
 cd peerswap && \
 make lnd-release
 ```
