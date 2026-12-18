@@ -13,3 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: bufbuild/buf-action@v1
+        with:
+          # The default workflow token is read-only here, so the summary
+          # comment cannot be posted and failed the job after all checks passed.
+          pr_comment: false
