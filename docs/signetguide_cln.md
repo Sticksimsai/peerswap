@@ -152,9 +152,9 @@ EOF
 
 Install golang from https://golang.org/doc/install
 ```bash
-wget https://go.dev/dl/go1.19.linux-amd64.tar.gz && \
+wget https://go.dev/dl/go1.23.4.linux-amd64.tar.gz && \
 sudo rm -rf /usr/local/go && \
-sudo tar -C /usr/local -xzf go1.19.linux-amd64.tar.gz && \
+sudo tar -C /usr/local -xzf go1.23.4.linux-amd64.tar.gz && \
 export PATH=$PATH:/usr/local/go/bin
 ```
 
@@ -170,7 +170,7 @@ make cln-release
 
 Remove all unnecessary files and folders
 ```bash
-rm go1.17.3.linux-amd64.tar.gz && \
+rm go1.23.4.linux-amd64.tar.gz && \
 rm SHA256SUMS && \
 rm -r bitcoin-0.21.1 && \
 rm -r elements-elements-0.21.0/ && \
