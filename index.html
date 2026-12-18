@@ -134,6 +134,32 @@ h2{font-size:clamp(30px,4vw,54px)}
 .ticker span code{font:500 12px var(--mono);color:var(--muted)}
 @keyframes drift{to{transform:translateX(-50%)}}
 
+/* agent at work */
+.agent{display:grid;grid-template-columns:1.25fr .75fr;gap:6px;align-items:stretch}
+.feed{font-family:var(--mono);display:flex;flex-direction:column;min-height:420px;box-shadow:0 30px 60px -24px #000}
+.feed-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--edge2);font-size:11.5px;color:var(--faint)}
+.feed-top b{font-weight:500;color:#d9d3de}
+.feed-top span.r{margin-left:auto;color:var(--muted)}
+.feed-body{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;overflow:hidden}
+.ln{display:grid;grid-template-columns:104px 74px 1fr;gap:12px;font-size:13px;line-height:1.55;color:#e9e5ec}
+.ln time{color:var(--faint)}
+.ln i{font-style:normal;color:var(--volt)}
+.ln a{color:inherit;text-decoration-color:rgba(255,210,31,.45)}
+.ln a:hover{color:var(--volt)}
+.ln.old{opacity:.55}
+.caret{display:inline-block;width:8px;height:15px;margin-left:3px;background:var(--volt);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.runsep{font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:10px;margin-top:4px}
+.runsep::after{content:'';flex:1;height:1px;background:var(--edge2)}
+.agent-side{display:grid;gap:6px;align-content:start}
+.agent-side > div{padding:22px}
+.agent-side em{display:block;font:500 11.5px var(--mono);font-style:normal;color:var(--muted);margin-bottom:8px}
+.agent-side b{font:300 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.04em;color:#fff}
+.agent-side small{display:block;margin-top:8px;font:400 13.5px/1.45 var(--display);color:#8d8693}
+.agent-side ul{list-style:none;padding:0;display:grid;gap:9px;font-size:15px;color:#cfc8d6}
+.agent-side li{padding-left:14px;border-left:1px solid var(--volt)}
+.agent-note{margin-top:14px;font-size:14px;color:var(--faint);max-width:60em}
+
 /* bands */
 .band{padding:110px 0 0}
 .sh{margin-bottom:34px;max-width:44em}
@@ -211,7 +237,7 @@ footer a{color:var(--muted)}
   .console-foot{grid-template-columns:1fr;padding:18px 20px 24px}
   .stats{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr}
-  .start,.two{grid-template-columns:1fr}
+  .start,.two,.agent{grid-template-columns:1fr}
   .start{gap:30px}
   .band{padding-top:80px}
 }
@@ -224,6 +250,9 @@ footer a{color:var(--muted)}
   .cta{height:36px;padding:0 4px 0 13px;font-size:13px}
   .hero{padding:130px 0 130px}
   .sat.far{display:none}
+  .ln{grid-template-columns:1fr;gap:0}
+  .ln time{font-size:11.5px}
+  .ln i{display:none}
   .sat{transform:scale(.5);opacity:.4 !important}
 }
 @media (max-width:480px){
@@ -232,7 +261,7 @@ footer a{color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){
   .rv,.hero h1 span{opacity:1;transform:none;animation:none;transition:none}
-  .aurora i,.sat,.sat svg,.ticker p,.liquid::after,.live,.dot.run,.navpill{animation:none}
+  .aurora i,.sat,.sat svg,.ticker p,.caret,.liquid::after,.live,.dot.run,.navpill{animation:none}
   .liquid{transition:none}
   html{scroll-behavior:auto}
 }
@@ -248,7 +277,8 @@ footer a{color:var(--muted)}
     </a>
     <nav aria-label="Sections">
       <a href="#start">Get started</a>
-      <a href="#status">Status</a>
+      <a href="#agent">Agent</a>
+      <a class="opt" href="#status">Status</a>
       <a class="opt" href="#faq">FAQ</a>
     </nav>
     <a class="cta" href="https://github.com/Sticksimsai/peerswap">GitHub <b aria-hidden="true">&#8594;</b></a>
@@ -296,6 +326,22 @@ footer a{color:var(--muted)}
       <div class="ticker" id="ticker" hidden><b>Recent commits</b><div><p id="ticker-p"></p></div></div>
     </section>
   </div>
+
+  <section class="band wrap" id="agent">
+    <div class="sh rv"><span class="tag">Agent at work</span><h2>An AI agent keeps the code maintained, around the clock.</h2><p>Every six hours it checks the original project for new fixes, checks the build, and reads new advisories and dependency releases. Each line below is something it actually did.</p></div>
+    <div class="agent">
+      <div class="feed glass rv">
+        <div class="feed-top"><i class="live" id="a-dot"></i><b>peerswap maintenance agent</b><span id="a-state">loading log</span><span class="r" id="a-next"></span></div>
+        <div class="feed-body" id="a-feed" aria-live="polite"></div>
+      </div>
+      <div class="agent-side rv" style="--d:120ms">
+        <div class="glass"><em id="a-last-l">Last run</em><b id="a-last">Loading</b><small id="a-last-s"></small></div>
+        <div class="glass"><em>Open pull requests from the agent</em><b id="a-prs">Loading</b><small id="a-prs-s"></small></div>
+        <div class="glass"><em>Each run</em><ul><li>Merge the original team's new fixes</li><li>Check the build and tests</li><li>Read new advisories and releases</li><li>Check dependencies</li><li>Triage new issues</li></ul></div>
+      </div>
+    </div>
+    <p class="agent-note">The agent is Claude, an AI model made by Anthropic, running as a scheduled task. It proposes changes as pull requests and a person merges them. It does not change the swap logic itself, and this project is not affiliated with Anthropic. <a href="https://github.com/Sticksimsai/peerswap/blob/agent-log/log.json">See the full log</a>.</p>
+  </section>
 
   <section class="band wrap" id="why">
     <div class="sh rv"><span class="tag">Why PeerSwap</span><h2>Every node can be its own swap provider.</h2><p>Channels drift out of balance as payments flow. PeerSwap puts them back using only the peer on the other end.</p></div>
@@ -502,6 +548,65 @@ footer a{color:var(--muted)}
     if(sub){var sm=document.createElement('small'); sm.textContent=sub; el.parentNode.appendChild(sm);}
   }
   function fail(id){set(id,'Unavailable','GitHub did not answer. Open the repository to see this.');}
+
+  /* agent log */
+  (function(){
+    var feed=$('a-feed');
+    function rel(ms){var m=Math.round(Math.abs(ms)/60000);if(m<1)return 'under a minute';if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+'h'+(r?' '+r+'m':'');}
+    function stamp(iso){var d=new Date(iso);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+    function line(e,old){
+      var l=document.createElement('div');l.className='ln'+(old?' old':'');
+      var t=document.createElement('time');t.textContent=stamp(e.t);t.dateTime=e.t;
+      var k=document.createElement('i');k.textContent=e.kind;
+      var x=document.createElement('span');
+      l.appendChild(t);l.appendChild(k);l.appendChild(x);
+      return {el:l,span:x,text:e.text,url:(e.url&&/^https:\/\//.test(e.url))?e.url:null};
+    }
+    function fill(o){
+      if(o.url){var a=document.createElement('a');a.href=o.url;a.textContent=o.text;o.span.textContent='';o.span.appendChild(a);}
+      else o.span.textContent=o.text;
+    }
+    function type(o,done){
+      if(calm){fill(o);done();return;}
+      var i=0,c=document.createElement('b');c.className='caret';
+      (function step(){
+        o.span.textContent=o.text.slice(0,i);o.span.appendChild(c);
+        if(i<o.text.length){i+=2;setTimeout(step,14);} else {fill(o);done();}
+      })();
+    }
+    fetch('https://raw.githubusercontent.com/Sticksimsai/peerswap/agent-log/log.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var es=(d.entries||[]).slice(-9), m=d.meta||{}, now=Date.now();
+      if(!es.length){$('a-state').textContent='no entries yet';return;}
+      var last=es[es.length-1], lastRun=m.last_run||last.t;
+      $('a-last').textContent=rel(now-new Date(lastRun).getTime())+' ago';
+      if(!m.last_run) $('a-last-l').textContent='Last activity';
+      $('a-last-s').textContent=m.last_run?stamp(m.last_run)+' your time':'Set-up work logged so far. First scheduled run is still to come.';
+      if(m.next_run){var dn=new Date(m.next_run).getTime()-now;
+        var every=(m.interval_hours||6)*3600000; while(dn<-every) dn+=every;
+        $('a-next').textContent=dn>0?'next run in '+rel(dn):'run due now';
+        $('a-state').textContent=dn>0?'idle between runs':'running or about to';
+        if(dn>0) $('a-dot').style.background='var(--volt)';
+      } else $('a-state').textContent='idle between runs';
+      var run=null, queue=[];
+      es.forEach(function(e,i){
+        if(e.run!==run){run=e.run;var sep=document.createElement('div');sep.className='runsep';sep.textContent=e.run==='setup'?'set-up, '+stamp(e.t):'run '+stamp(e.t);queue.push({sep:sep});}
+        queue.push(line(e,i<es.length-4));
+      });
+      (function next(){
+        var o=queue.shift(); if(!o) return;
+        if(o.sep){feed.appendChild(o.sep);next();return;}
+        feed.appendChild(o.el);
+        if(o.el.classList.contains('old')){fill(o);next();} else type(o,function(){setTimeout(next,260)});
+      })();
+    }).catch(function(){$('a-state').textContent='log unavailable';$('a-last').textContent='Unavailable';
+      var p=document.createElement('div');p.className='ln';p.style.display='block';p.textContent='The log could not be loaded. Open it on GitHub to see what the agent has done.';feed.appendChild(p);});
+
+    get(REPO+'/pulls?state=open&per_page=50').then(function(ps){
+      var mine=ps.filter(function(p){return p.head&&/^agent\//.test(p.head.ref)});
+      $('a-prs').textContent=mine.length;
+      $('a-prs-s').textContent=mine.length?mine[0].title.slice(0,80):'Nothing waiting for review.';
+    }).catch(function(){$('a-prs').textContent='Unavailable';});
+  })();
 
   get(REPO+'/commits?sha=master&per_page=14').then(function(list){
     var c=list[0];
