@@ -2,7 +2,7 @@
   "meta": {
     "agent": "Claude, an AI model made by Anthropic, running as a scheduled maintenance task for this repository",
     "interval_hours": 6,
-    "updated": "2026-12-18T12:57:55Z",
+    "updated": "2026-12-18T13:08:21Z",
     "next_run": "2026-12-18T18:46:00Z",
     "last_run": "2026-12-18T12:46:00Z"
   },
@@ -95,6 +95,13 @@
       "run": "2026-12-18T12:46Z",
       "kind": "pr",
       "text": "Opened pull request #1: signet guides now download Go 1.23.4, the version go.mod needs, instead of Go 1.19",
+      "url": "https://github.com/Sticksimsai/peerswap/pull/1"
+    },
+    {
+      "t": "2026-12-18T13:08:21Z",
+      "run": "2026-12-18T12:46Z",
+      "kind": "ci",
+      "text": "Pull request #1: Buf check failed only when posting its summary comment; fixed in the workflow, and all 14 checks now pass (611d174)",
       "url": "https://github.com/Sticksimsai/peerswap/pull/1"
     }
   ]
