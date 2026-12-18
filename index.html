@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PeerSwap community build</title>
-<meta name="description" content="A community fork of PeerSwap, the peer-to-peer swap tool for rebalancing Lightning channels. Fork in progress. Not affiliated with Blockstream or the original maintainers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2D200'/%3E%3Cpath d='M22 46V32c0-6 20-6 20-14M22 32V18' fill='none' stroke='%23101820' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='47' r='6' fill='%23101820'/%3E%3Ccircle cx='22' cy='17' r='6' fill='%23101820'/%3E%3Ccircle cx='42' cy='17' r='6' fill='%23101820'/%3E%3C/svg%3E">
+<title>PeerSwap: balance Lightning channels with your peers</title>
+<meta name="description" content="PeerSwap is open-source, peer-to-peer swap software for rebalancing Lightning channels. Community-maintained: development continues here.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2D200'/%3E%3Cpath d='M14 25h30l-7-7M50 39H20l7 7' fill='none' stroke='%23101820' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -21,56 +21,75 @@
   --bad:#B3261E;
   --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --wrap:68rem;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--bolt)}
 a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
 h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-0.02em}
 p{margin:0}
 
-/* notice strip */
-.strip{background:var(--ink);color:#fff;font-size:.9375rem;padding:.6rem 0}
-.strip .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
-.strip a{text-decoration-color:var(--bolt)}
-.strip a:hover{text-decoration-color:#fff}
-
 /* masthead */
-.mast{padding-top:2rem;display:flex;align-items:center;gap:.9rem}
-.mark{width:3rem;height:3rem;flex:none}
+.mast{padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.mark{width:2.75rem;height:2.75rem;flex:none}
 .name{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-0.02em;line-height:1}
-.name span{display:block;font-family:var(--body);font-weight:400;font-size:.9375rem;letter-spacing:0;color:var(--ink-soft);margin-top:.25rem}
+.name span{display:block;font-family:var(--body);font-weight:400;font-size:.875rem;letter-spacing:0;color:var(--ink-soft);margin-top:.25rem}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap;font-weight:600;font-size:1rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--bolt);text-decoration-thickness:3px}
 
 /* hero */
-.hero{padding-top:3.5rem;padding-bottom:4rem}
-.hero h1{font-weight:800;font-size:clamp(2.5rem,7vw,5.25rem);max-width:15ch}
-.hero .lede{font-size:1.25rem;max-width:40rem;margin-top:1.5rem;color:var(--ink-soft)}
+.hero{padding-top:4rem;padding-bottom:4.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(2.5rem,6vw,4.5rem)}
+.hero .lede{font-size:1.25rem;margin-top:1.5rem;color:var(--ink-soft);max-width:34rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.btn{display:inline-block;font-weight:600;text-decoration:none;padding:.8rem 1.25rem;border-radius:999px;border:2px solid var(--ink)}
+.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;padding:.8rem 1.25rem;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--bolt)}
 .btn:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.35;cursor:not-allowed;background:var(--paper);color:var(--ink)}
+.continues{margin-top:1.75rem;font-size:1rem;color:var(--ink-soft);max-width:34rem;padding-left:1rem;border-left:4px solid var(--bolt)}
 
-/* the channel: signature element */
-.channel{margin-top:3.5rem}
-.channel-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600}
-.channel-head span:last-child{color:var(--ink-soft);font-weight:400}
-.bar{position:relative;height:4.5rem;margin-top:.75rem;border:2px solid var(--ink);border-radius:999px;background:var(--butter);overflow:hidden}
-.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--bolt);border-right:2px solid var(--ink);transition:width 900ms cubic-bezier(.2,.7,.2,1)}
-.ticks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}
-.ticks i{border-right:2px dashed rgba(16,24,32,.25)}
-.ticks i:last-child{border-right:0}
-.channel-foot{margin-top:.75rem;color:var(--ink-soft);font-size:.9375rem;max-width:44rem}
+/* channel demo: signature element */
+.demo{border:2px solid var(--ink);border-radius:1.5rem;padding:1.5rem;background:var(--butter)}
+.demo h2{font-size:1.25rem;font-weight:600;letter-spacing:-0.01em}
+.sides{display:flex;justify-content:space-between;margin-top:1.25rem;font-size:.9375rem;color:var(--ink-soft)}
+.sides b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.sides div:last-child{text-align:right}
+.bar{position:relative;height:3.5rem;margin-top:.6rem;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:88%;background:var(--bolt);border-right:2px solid var(--ink);transition:width 600ms cubic-bezier(.2,.7,.2,1)}
+.demo .actions{margin-top:1.25rem}
+.demo-say{margin-top:1rem;min-height:4.8em;font-size:1rem}
 
 /* sections */
-section{padding:4rem 0;border-top:2px solid var(--ink)}
+section{padding-top:4.5rem;padding-bottom:4.5rem;border-top:2px solid var(--ink)}
 section h2{font-weight:800;font-size:clamp(1.75rem,4vw,2.75rem);max-width:22ch}
 section .intro{margin-top:1rem;max-width:42rem;color:var(--ink-soft)}
 
-/* live readouts */
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.5rem}
+.why h3{font-weight:600;font-size:1.375rem;padding-top:1rem;border-top:4px solid var(--bolt)}
+.why p{margin-top:.6rem;color:var(--ink-soft)}
+
+/* get started */
+.tabs{display:inline-flex;margin-top:2rem;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.tabs button{font:inherit;font-weight:600;padding:.6rem 1.25rem;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.steps{list-style:none;padding:0;margin:1.5rem 0 0;counter-reset:s;max-width:48rem}
+.steps li{counter-increment:s;padding:1.25rem 0 1.25rem 3.5rem;position:relative;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1.15rem;width:2.4rem;height:2.4rem;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--bolt);font-family:var(--display);font-weight:800;font-size:1.25rem}
+.steps h3{font-weight:600;font-size:1.1875rem;line-height:1.3}
+.steps p{color:var(--ink-soft);margin-top:.25rem}
+pre{margin:.75rem 0 0;padding:1rem 1.1rem;background:var(--ink);color:#fff;border-radius:.75rem;overflow-x:auto;font-family:var(--mono);font-size:.875rem;line-height:1.55}
+code{font-family:var(--mono);font-size:.9em}
+.guides{margin-top:1.5rem;max-width:48rem;color:var(--ink-soft)}
+
+/* status */
 .readouts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.5rem;border:2px solid var(--ink);border-radius:1.25rem;overflow:hidden}
 .readout{padding:1.25rem 1.25rem 1.5rem;border-right:2px solid var(--ink);min-width:0}
 .readout:last-child{border-right:0}
@@ -80,189 +99,229 @@ section .intro{margin-top:1rem;max-width:42rem;color:var(--ink-soft)}
 .dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--rule);margin-right:.45rem;vertical-align:.05em}
 .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.run{background:var(--bolt);box-shadow:0 0 0 2px var(--ink) inset}
 .live-note{margin-top:1rem;font-size:.9375rem;color:var(--ink-soft)}
+.next{margin-top:3rem;display:grid;grid-template-columns:14rem 1fr;gap:2rem}
+.next h3{font-weight:600;font-size:1.375rem}
+.next ul{list-style:none;margin:0;padding:0}
+.next li{padding:.9rem 0;border-top:1px solid var(--rule)}
+.next li:last-child{border-bottom:1px solid var(--rule)}
+.next strong{display:block}
+.next span{color:var(--ink-soft)}
 
-/* plan */
-.plan{list-style:none;margin:2.5rem 0 0;padding:0;counter-reset:step}
-.plan li{counter-increment:step;display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem;align-items:start;padding:1.25rem 0;border-top:1px solid var(--rule)}
-.plan li:last-child{border-bottom:1px solid var(--rule)}
-.plan li::before{content:counter(step);font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
-.plan li[data-state="done"]::before{background:var(--bolt)}
-.plan h3{font-weight:600;font-size:1.25rem;line-height:1.25}
-.plan p{color:var(--ink-soft);margin-top:.25rem;max-width:40rem}
-.state{font-weight:600;font-size:.9375rem;white-space:nowrap;padding:.25rem .7rem;border-radius:999px;border:2px solid var(--ink)}
-li[data-state="done"] .state{background:var(--bolt)}
-li[data-state="todo"] .state{border-color:var(--rule);color:var(--ink-soft)}
-li[data-state="run"] .state{background:var(--butter)}
-li[data-state="bad"] .state{border-color:var(--bad);color:var(--bad)}
+/* before you run */
+.know{background:var(--butter)}
+.know ul{margin:1.5rem 0 0;padding-left:1.25rem;max-width:46rem}
+.know li{margin-top:.7rem}
 
-/* warning */
-.warn{background:var(--butter)}
-.warn ul{margin:1.5rem 0 0;padding-left:1.25rem;max-width:44rem}
-.warn li{margin-top:.6rem}
-
-/* how it works */
-.swaps{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2.5rem}
-.swap h3{font-weight:600;font-size:1.375rem}
-.swap p{margin-top:.5rem;color:var(--ink-soft)}
-.mini{margin-top:1.25rem;display:grid;grid-template-columns:4rem 1fr;gap:.5rem .75rem;align-items:center;font-size:.9375rem;color:var(--ink-soft)}
-.mini .b{height:1.5rem;border:2px solid var(--ink);border-radius:999px;background:var(--butter);overflow:hidden}
-.mini .b i{display:block;height:100%;background:var(--bolt);border-right:2px solid var(--ink)}
-.facts{margin-top:2.5rem;max-width:44rem}
-.facts p{margin-top:.75rem}
-
-/* help */
-.help ul{list-style:none;padding:0;margin:2rem 0 0;max-width:44rem}
-.help li{padding:1rem 0;border-top:1px solid var(--rule)}
-.help li strong{display:block;font-family:var(--display);font-size:1.125rem}
+/* faq */
+.faq{margin-top:2rem;max-width:48rem}
+details{border-top:1px solid var(--rule);padding:1.1rem 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{font-family:var(--display);font-weight:600;font-size:1.1875rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:800;font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:.75rem;color:var(--ink-soft)}
 
 footer{border-top:2px solid var(--ink);padding:2.5rem 0 4rem;color:var(--ink-soft);font-size:.9375rem}
 footer p{max-width:46rem;margin-top:.5rem}
 
-@media (max-width:52rem){
+@media (max-width:58rem){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-top:2.5rem;padding-bottom:3rem}
+  .why{grid-template-columns:1fr;gap:1.75rem}
   .readouts{grid-template-columns:1fr 1fr}
   .readout:nth-child(2){border-right:0}
   .readout:nth-child(-n+2){border-bottom:2px solid var(--ink)}
-  .swaps{grid-template-columns:1fr}
+  .next{grid-template-columns:1fr;gap:1rem}
 }
 @media (max-width:34rem){
   .readouts{grid-template-columns:1fr}
   .readout{border-right:0;border-bottom:2px solid var(--ink)}
   .readout:last-child{border-bottom:0}
-  .plan li{grid-template-columns:3.25rem 1fr}
-  .plan .state{grid-column:2;justify-self:start}
-  .bar{height:3.5rem}
-  .hero{padding-top:2.5rem;padding-bottom:3rem}
+  nav{gap:1rem;font-size:.9375rem}
+  section{padding-top:3rem;padding-bottom:3rem}
 }
-@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="strip">
-  <div class="wrap">
-    <span>Community fork. Not run by, endorsed by, or affiliated with Blockstream or the original PeerSwap maintainers.</span>
-    <a href="https://github.com/ElementsProject/peerswap">See the original project</a>
-  </div>
-</div>
-
 <header class="wrap mast">
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-    <rect width="64" height="64" rx="14" fill="#F2D200"/>
-    <path d="M22 46V32c0-6 20-6 20-14M22 32V18" fill="none" stroke="#101820" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="22" cy="47" r="6" fill="#101820"/><circle cx="22" cy="17" r="6" fill="#101820"/><circle cx="42" cy="17" r="6" fill="#101820"/>
-  </svg>
-  <div class="name">PeerSwap<span>community build, fork in progress</span></div>
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#F2D200"/>
+      <path d="M14 25h30l-7-7M50 39H20l7 7" fill="none" stroke="#101820" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="name">PeerSwap<span>community-maintained</span></div>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#start">Get started</a>
+    <a href="#status">Status</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/Sticksimsai/peerswap">GitHub</a>
+  </nav>
 </header>
 
-<main>
+<main id="top">
   <div class="wrap hero">
-    <h1>PeerSwap is being retired. This fork keeps it going.</h1>
-    <p class="lede">PeerSwap lets two Lightning nodes rebalance the channel between them with an on-chain swap, with no middleman. The original project reaches end of life on April 30, 2027. This is an independent, open-source copy that the community can keep building.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/Sticksimsai/peerswap">View the code on GitHub</a>
-      <a class="btn" href="https://github.com/Sticksimsai/peerswap/blob/master/docs/peer-protocol.md">Read the protocol spec</a>
+    <div>
+      <h1>Balance your Lightning channels directly with your peers.</h1>
+      <p class="lede">PeerSwap is open-source software that lets two Lightning nodes refill the channel between them with an on-chain swap. No coordinator, and no third party taking a cut.</p>
+      <div class="actions">
+        <a class="btn primary" href="#start">Get started</a>
+        <a class="btn" href="https://github.com/Sticksimsai/peerswap">View the code on GitHub</a>
+      </div>
+      <p class="continues">The original team is retiring their version on April 30, 2027. Development continues here, run by the community, from the same code and full history.</p>
     </div>
 
-    <div class="channel" aria-label="Fork progress">
-      <div class="channel-head"><span id="progress-text">Checking progress</span><span>Not ready for real funds</span></div>
-      <div class="bar" role="img" aria-labelledby="progress-text">
-        <div class="fill" id="fill"></div>
-        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="demo" aria-live="polite">
+      <h2>Try a swap on this example channel</h2>
+      <div class="sides">
+        <div>Your side<b id="d-local">880,000 sats</b></div>
+        <div>Your peer's side<b id="d-remote">120,000 sats</b></div>
       </div>
-      <p class="channel-foot">The bar is drawn like a Lightning channel: the yellow side is what the fork has finished, the pale side is what is still to do. The six steps are listed below.</p>
+      <div class="bar"><div class="fill" id="d-fill"></div></div>
+      <div class="actions">
+        <button class="btn primary" id="d-out" type="button">Swap out 400,000</button>
+        <button class="btn" id="d-in" type="button">Swap in 400,000</button>
+      </div>
+      <p class="demo-say" id="d-say">Your side is nearly full, so this channel can send but can barely receive. A swap out fixes that.</p>
     </div>
   </div>
 
-  <section id="live">
+  <section id="why">
     <div class="wrap">
-      <h2>Live from the repository</h2>
-      <p class="intro">These readings come straight from GitHub each time you load the page, so they show the fork as it is right now.</p>
+      <h2>Every node can be its own swap provider</h2>
+      <p class="intro">Channels drift out of balance as payments flow. PeerSwap lets you put them back using only the peer on the other end.</p>
+      <div class="why">
+        <div><h3>Reliable</h3><p>A swap is a single hop between two nodes that already share a channel. It does not depend on unknown balances along a multi-hop route.</p></div>
+        <div><h3>Low cost</h3><p>There is no coordinator and no intermediary nodes collecting fees. You and your peer agree the terms between you.</p></div>
+        <div><h3>Private</h3><p>The swap is arranged entirely between two consenting nodes. Nobody else is in a position to record who swapped with whom.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <p class="intro">PeerSwap runs alongside your Lightning node. Pick your implementation. You need Go installed to build it, and your peer needs to be running PeerSwap too.</p>
+      <div class="tabs" role="tablist" aria-label="Lightning implementation">
+        <button role="tab" id="t-cln" aria-selected="true" aria-controls="p-cln" type="button">Core Lightning</button>
+        <button role="tab" id="t-lnd" aria-selected="false" aria-controls="p-lnd" type="button">LND</button>
+      </div>
+
+      <ol class="steps" id="p-cln" role="tabpanel" aria-labelledby="t-cln">
+        <li><h3>Build the plugin</h3>
+<pre>git clone https://github.com/Sticksimsai/peerswap.git
+cd peerswap
+make cln-release</pre></li>
+        <li><h3>Start Core Lightning with the plugin</h3><p>Use the full path to the <code>peerswap</code> binary you just built.</p>
+<pre>lightningd --plugin=/path/to/peerswap/peerswap</pre></li>
+        <li><h3>Swap with a peer</h3><p>Swap out to gain room to receive, or swap in to gain room to send.</p>
+<pre>lightning-cli peerswap-swap-out [short channel id] [amount in sats] btc [premium limit in ppm]
+lightning-cli peerswap-swap-in  [short channel id] [amount in sats] btc [premium limit in ppm]</pre></li>
+      </ol>
+
+      <ol class="steps" id="p-lnd" role="tabpanel" aria-labelledby="t-lnd" hidden>
+        <li><h3>Build the daemon and its command-line tool</h3>
+<pre>git clone https://github.com/Sticksimsai/peerswap.git
+cd peerswap
+make lnd-release</pre></li>
+        <li><h3>Point PeerSwap at your LND node and start it</h3><p>Put your LND certificate and macaroon paths in <code>~/.peerswap/peerswap.conf</code>, then run the daemon.</p>
+<pre>peerswapd</pre></li>
+        <li><h3>Swap with a peer</h3><p>Swap out to gain room to receive, or swap in to gain room to send.</p>
+<pre>pscli swapout --channel-id [chan_id] --sat_amt [amount in sats] --asset btc --premium_limit_rate_ppm [ppm]
+pscli swapin  --channel_id [chan_id] --sat_amt [amount in sats] --asset btc --premium_limit_rate_ppm [ppm]</pre></li>
+      </ol>
+
+      <p class="guides">Full guides: <a href="https://github.com/Sticksimsai/peerswap/blob/master/docs/setup_cln.md">Core Lightning setup</a>, <a href="https://github.com/Sticksimsai/peerswap/blob/master/docs/setup_lnd.md">LND setup</a>, <a href="https://github.com/Sticksimsai/peerswap/blob/master/docs/usage.md">usage</a>, and signet walkthroughs for <a href="https://github.com/Sticksimsai/peerswap/blob/master/docs/signetguide_cln.md">Core Lightning</a> and <a href="https://github.com/Sticksimsai/peerswap/blob/master/docs/signetguide_lnd.md">LND</a>. New to PeerSwap? Start on signet.</p>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2>Where the project is today</h2>
+      <p class="intro">Read straight from GitHub each time this page loads.</p>
       <dl class="readouts">
         <div class="readout"><dt>Latest change</dt><dd id="r-commit">Loading</dd></div>
         <div class="readout"><dt>Build and tests</dt><dd id="r-ci">Loading</dd></div>
         <div class="readout"><dt>Compared with the original</dt><dd id="r-sync">Loading</dd></div>
-        <div class="readout"><dt>History carried over</dt><dd id="r-refs">Loading</dd></div>
+        <div class="readout"><dt>History</dt><dd id="r-refs">Loading</dd></div>
       </dl>
       <p class="live-note" id="live-note" hidden>GitHub did not answer, so live readings are unavailable. <a href="https://github.com/Sticksimsai/peerswap">Open the repository</a> to see its current state.</p>
-    </div>
-  </section>
 
-  <section id="plan">
-    <div class="wrap">
-      <h2>Six steps to a release people can trust</h2>
-      <p class="intro">The fork is only worth running once every step is done. Steps two and three update themselves from GitHub.</p>
-      <ol class="plan">
-        <li id="m1" data-state="done"><div><h3>Copy the full history into an independent repository</h3><p>Every commit and branch from the original, in a standalone repository that stays up if the original is archived or removed.</p></div><span class="state">Done</span></li>
-        <li id="m2" data-state="todo"><div><h3>Pass the build and test suite on the fork</h3><p>The original project's unit and integration tests, run on this repository for Core Lightning, LND, Bitcoin and Liquid.</p></div><span class="state">Checking</span></li>
-        <li id="m3" data-state="todo"><div><h3>Carry over the release tags</h3><p>The version labels from v0.2.97 to v7.0.2, so anyone can check out exactly what was released.</p></div><span class="state">Checking</span></li>
-        <li id="m4" data-state="todo"><div><h3>Complete a swap in each direction on signet</h3><p>Two test nodes, one channel, one swap in and one swap out, using test coins only.</p></div><span class="state">Not started</span></li>
-        <li id="m5" data-state="todo"><div><h3>Review and fix the issues that can put funds at risk</h3><p>The original maintainers say problems were reported after v7.0.2 and that not all of them will be fixed. A continuation has to find and fix them.</p></div><span class="state">Not started</span></li>
-        <li id="m6" data-state="todo"><div><h3>Publish the first community release</h3><p>Signed binaries and upgrade notes, kept compatible with nodes still running v7.0.2.</p></div><span class="state">Not started</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="warn" id="safety">
-    <div class="wrap">
-      <h2>Do not run this with real funds yet</h2>
-      <ul>
-        <li>The code here is the original PeerSwap code. It carries the same known problems, including reported issues that can put funds at risk.</li>
-        <li>The original maintainers recommend that operators upgrade to v7.0.2, turn off incoming swap requests, let open swaps finish, and stop running PeerSwap. Until this fork has fixed what they could not, that advice applies here too.</li>
-        <li>New L-BTC swaps on Liquid have been switched off in the code since v7.0.1. Recovery of existing swaps still works.</li>
-        <li>For now, use signet or testnet only.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <h2>How a swap rebalances a channel</h2>
-      <p class="intro">A Lightning channel holds a fixed amount split between you and your peer. When your side runs low you cannot send, and when it is full you cannot receive. A swap moves the split without closing the channel.</p>
-      <div class="swaps">
-        <div class="swap">
-          <h3>Swap out</h3>
-          <p>You pay your peer through the channel and they pay you on-chain. Your side of the channel empties, so you can receive again.</p>
-          <div class="mini"><span>Before</span><div class="b"><i style="width:88%"></i></div><span>After</span><div class="b"><i style="width:45%"></i></div></div>
-        </div>
-        <div class="swap">
-          <h3>Swap in</h3>
-          <p>You pay your peer on-chain and they pay you through the channel. Your side fills up, so you can send again.</p>
-          <div class="mini"><span>Before</span><div class="b"><i style="width:10%"></i></div><span>After</span><div class="b"><i style="width:55%"></i></div></div>
-        </div>
-      </div>
-      <div class="facts">
-        <p>Swaps happen only between two nodes that already share a channel, and each node chooses which peers it will swap with. The two nodes agree the swap by messaging each other directly, so there is no server or coordinator to depend on.</p>
-        <p>The swap is atomic: either both payments go through, or the on-chain funds return to the sender after a timeout.</p>
-        <p>PeerSwap runs as a plugin for Core Lightning or as a separate daemon alongside LND.</p>
+      <div class="next">
+        <h3>What we are working on</h3>
+        <ul>
+          <li><strong>Fixing the open security reports</strong><span>The original team said issues were reported after v7.0.2 that they may not get to. Picking those up is the first job.</span></li>
+          <li><strong>A first community release</strong><span>Built from this repository and compatible with nodes still running v7.0.2.</span></li>
+          <li><strong>Bringing back L-BTC swaps</strong><span>New Liquid swaps were switched off in v7.0.1. They return once the reason they were disabled is resolved.</span></li>
+          <li><strong>A place for operators to find each other</strong><span>A swap needs a willing peer, so the community needs somewhere to meet.</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="help" id="help">
+  <section class="know" id="know">
     <div class="wrap">
-      <h2>Help move the fork forward</h2>
+      <h2>Before you run it</h2>
       <ul>
-        <li><strong>Run it on signet</strong>Follow the signet guides in the repository for Core Lightning or LND, and report what breaks.</li>
-        <li><strong>Review the swap code</strong>Go developers who know Lightning or Bitcoin script are the people this fork needs most.</li>
-        <li><strong>Report a problem</strong><a href="https://github.com/Sticksimsai/peerswap/issues">Open an issue on GitHub</a>. If it could put funds at risk, please do not post the details publicly.</li>
+        <li>PeerSwap is beta software. Use small balances, or signet and testnet.</li>
+        <li>This code currently matches the original at v7.0.2 and later. Issues reported to the original team since then, some of which can put funds at risk, are not fixed here yet.</li>
+        <li>You only swap with peers you have added to your allowlist.</li>
+        <li>New L-BTC swaps are switched off for now. Recovery of existing L-BTC swaps still works.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions operators ask</h2>
+      <div class="faq">
+        <details><summary>Is this the same PeerSwap?</summary><p>It is the same code with its full history, under the same MIT license. It is maintained by community members, not by Blockstream or the original maintainers, who are retiring their version on April 30, 2027.</p></details>
+        <details><summary>Will it work with peers still on the original version?</summary><p>Yes, as long as both sides speak the same protocol. This project keeps the protocol unchanged so it can swap with nodes running v7.0.2.</p></details>
+        <details><summary>Why not use a centralized swap service?</summary><p>A PeerSwap swap is one hop with a peer you already have a channel with, so it is not at the mercy of routing through strangers. There is no service in the middle to pay, and nobody else sees the swap.</p></details>
+        <details><summary>How is this different from splicing?</summary><p>Splicing changes a channel's capacity with an on-chain transaction and is a good option where both nodes support it. PeerSwap changes the balance inside an existing channel and works with nodes as they are today.</p></details>
+        <details><summary>Why not just open more channels?</summary><p>Refilling a channel you already have ties up less capital than opening another one with the same peer, and it avoids the cost of closing depleted channels later.</p></details>
+        <details><summary>Why test on signet and not testnet?</summary><p>Testnet is unreliable: blocks can stall, flood, or reorganize deeply. Signet behaves predictably, which makes it the better place to try swaps.</p></details>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>PeerSwap was created and maintained by the PeerSwap project under ElementsProject. This site and repository are a separate community effort and are not connected to Blockstream or to those maintainers.</p>
-    <p>The code is released under the MIT license. <a href="https://github.com/Sticksimsai/peerswap/blob/master/LICENSE">Read the license</a>.</p>
+    <p>PeerSwap was created by the PeerSwap project under ElementsProject. This site and repository are an independent community continuation and are not affiliated with Blockstream or the original maintainers.</p>
+    <p>Released under the MIT license. <a href="https://github.com/Sticksimsai/peerswap/blob/master/LICENSE">Read the license</a>. <a href="https://github.com/Sticksimsai/peerswap/issues">Report a problem</a>.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var REPO='Sticksimsai/peerswap', UP='ElementsProject/peerswap', API='https://api.github.com/repos/';
   var $=function(id){return document.getElementById(id)};
-  var done={m1:true,m2:false,m3:false,m4:false,m5:false,m6:false};
 
+  /* channel demo */
+  var CAP=1000000, STEP=400000, local=880000;
+  function fmt(n){return n.toLocaleString('en-US')+' sats'}
+  function draw(msg){
+    $('d-local').textContent=fmt(local); $('d-remote').textContent=fmt(CAP-local);
+    $('d-fill').style.width=(local/CAP*100)+'%';
+    $('d-out').disabled=local-STEP<0; $('d-in').disabled=local+STEP>CAP;
+    if(msg) $('d-say').textContent=msg;
+  }
+  $('d-out').addEventListener('click',function(){local-=STEP;
+    draw('You paid your peer 400,000 sats through the channel and they paid you the same on-chain. Your side went down, so you can receive again.');});
+  $('d-in').addEventListener('click',function(){local+=STEP;
+    draw('You paid your peer 400,000 sats on-chain and they paid you the same through the channel. Your side went up, so you can send again.');});
+  draw();
+
+  /* tabs */
+  var tabs=[['t-cln','p-cln'],['t-lnd','p-lnd']];
+  tabs.forEach(function(t){$(t[0]).addEventListener('click',function(){
+    tabs.forEach(function(o){var on=o===t; $(o[0]).setAttribute('aria-selected',on); $(o[1]).hidden=!on;});
+  });});
+
+  /* live status */
+  var REPO='Sticksimsai/peerswap', UP='ElementsProject/peerswap', API='https://api.github.com/repos/';
   function get(path){
     var key='ps:'+path;
     try{var c=JSON.parse(sessionStorage.getItem(key)||'null'); if(c&&Date.now()-c.t<180000) return Promise.resolve(c.d);}catch(e){}
@@ -273,7 +332,7 @@ footer p{max-width:46rem;margin-top:.5rem}
   }
   function ago(iso){
     var s=(Date.now()-new Date(iso).getTime())/1000;
-    if(s<90) return 'just now';
+    if(s<90) return 'Just now';
     if(s<3600) return Math.round(s/60)+' minutes ago';
     if(s<86400*2) return Math.round(s/3600)+' hours ago';
     return Math.round(s/86400)+' days ago';
@@ -284,44 +343,32 @@ footer p{max-width:46rem;margin-top:.5rem}
     el.appendChild(document.createTextNode(main));
     if(sub){var sm=document.createElement('small'); sm.textContent=sub; el.appendChild(sm);}
   }
-  function step(id,state,label){
-    var li=$(id); li.dataset.state=state; li.querySelector('.state').textContent=label;
-    done[id]=(state==='done'); paint();
-  }
-  function paint(){
-    var n=Object.keys(done).filter(function(k){return done[k]}).length;
-    $('progress-text').textContent=n+' of 6 steps done';
-    $('fill').style.width=(n/6*100)+'%';
-  }
   function fail(id){set(id,'Unavailable'); $('live-note').hidden=false;}
-  paint();
 
   get(REPO+'/commits/master').then(function(c){
-    var msg=(c.commit.message||'').split('\n')[0];
-    set('r-commit',ago(c.commit.author.date),msg+' ('+c.sha.slice(0,7)+')');
+    set('r-commit',ago(c.commit.author.date),(c.commit.message||'').split('\n')[0]+' ('+c.sha.slice(0,7)+')');
   }).catch(function(){fail('r-commit')});
 
   get(REPO+'/actions/runs?branch=master&per_page=40').then(function(d){
     var run=(d.workflow_runs||[]).filter(function(r){return r.name==='CI'})[0];
-    if(!run){set('r-ci','No run yet'); step('m2','todo','Not started'); return;}
-    var when='Commit '+run.head_sha.slice(0,7)+', '+ago(run.updated_at);
-    if(run.status!=='completed'){set('r-ci','Running',when,'run'); step('m2','run','Running now');}
-    else if(run.conclusion==='success'){set('r-ci','Passing',when,'ok'); step('m2','done','Done');}
-    else if(run.conclusion==='cancelled'){set('r-ci','Cancelled',when); step('m2','todo','Not yet');}
-    else{set('r-ci','Failing',when,'bad'); step('m2','bad','Failing');}
-  }).catch(function(){fail('r-ci'); step('m2','todo','Unknown');});
+    if(!run){set('r-ci','No run yet'); return;}
+    var when='Commit '+run.head_sha.slice(0,7)+', '+ago(run.updated_at).toLowerCase();
+    if(run.status!=='completed') set('r-ci','Running',when,'run');
+    else if(run.conclusion==='success') set('r-ci','Passing',when,'ok');
+    else if(run.conclusion==='cancelled') set('r-ci','Cancelled',when);
+    else set('r-ci','Failing',when,'bad');
+  }).catch(function(){fail('r-ci')});
 
   Promise.all([get(REPO+'/branches?per_page=100'),get(REPO+'/tags?per_page=100')]).then(function(r){
-    var b=r[0].length,t=r[1].length;
-    set('r-refs',b+' branches',t?t+' release tags':'Release tags not copied yet');
-    if(t>=11) step('m3','done','Done'); else step('m3','todo',t? t+' of 11':'Not yet');
-  }).catch(function(){fail('r-refs'); step('m3','todo','Unknown');});
+    var t=r[1].length;
+    set('r-refs',r[0].length+' branches',t?t+' release tags':'Release tags still to be copied');
+  }).catch(function(){fail('r-refs')});
 
   get(UP+'/commits/master').then(function(u){
     return get(REPO+'/compare/'+u.sha+'...master').then(function(c){
-      set('r-sync','Up to date','Includes everything in the original, plus '+c.ahead_by+(c.ahead_by===1?' change':' changes')+' of its own','ok');
+      set('r-sync','Up to date','Has everything in the original, plus '+c.ahead_by+(c.ahead_by===1?' change':' changes')+' of its own','ok');
     },function(e){
-      if(e.status===404) set('r-sync','Behind','The original has newer changes that are not here yet','run');
+      if(e.status===404) set('r-sync','Behind','The original has newer changes not merged here yet','run');
       else throw e;
     });
   }).catch(function(){fail('r-sync')});
