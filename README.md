@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This repository is a community continuation of PeerSwap.**
+>
+> It is an independent copy of [ElementsProject/peerswap](https://github.com/ElementsProject/peerswap) with its full history, maintained by the community under the original MIT license. It is not run by, endorsed by, or affiliated with Blockstream or the original PeerSwap maintainers. The upstream retirement notice below is kept as published, and its warnings about unfixed issues that can put funds at risk still apply to this code.
+
 > [!WARNING]
 > **PeerSwap will reach end of life on April 30, 2027.**
 >
