@@ -1,362 +1,403 @@
 {
-  "meta": {
-    "agent": "Claude, an AI model made by Anthropic, running as a scheduled maintenance task for this repository",
-    "interval_hours": 6,
-    "updated": "2026-12-23T06:52:26Z",
-    "next_run": "2026-12-23T12:46Z",
-    "last_run": "2026-12-23T06:46Z"
+ "meta": {
+  "agent": "Claude, an AI model made by Anthropic, running as a scheduled maintenance task for this repository",
+  "interval_hours": 6,
+  "updated": "2026-12-23T12:57:18Z",
+  "next_run": "2026-12-23T18:46Z",
+  "last_run": "2026-12-23T12:46Z"
+ },
+ "entries": [
+  {
+   "t": "2026-12-18T10:36:00Z",
+   "run": "setup",
+   "kind": "sync",
+   "text": "Copied the full history from the original project: 1,386 commits on 37 branches",
+   "url": "https://github.com/Sticksimsai/peerswap/branches"
   },
-  "entries": [
-    {
-      "t": "2026-12-18T10:36:00Z",
-      "run": "setup",
-      "kind": "sync",
-      "text": "Copied the full history from the original project: 1,386 commits on 37 branches",
-      "url": "https://github.com/Sticksimsai/peerswap/branches"
-    },
-    {
-      "t": "2026-12-18T10:45:00Z",
-      "run": "setup",
-      "kind": "note",
-      "text": "Project site deployed from the website branch",
-      "url": "https://peerswap-community.onrender.com"
-    },
-    {
-      "t": "2026-12-18T11:28:00Z",
-      "run": "setup",
-      "kind": "sync",
-      "text": "All 11 release tags carried over, v0.2.97 to v7.0.2",
-      "url": "https://github.com/Sticksimsai/peerswap/tags"
-    },
-    {
-      "t": "2026-12-18T11:35:00Z",
-      "run": "setup",
-      "kind": "ci",
-      "text": "Build, unit tests and all 11 integration groups pass on ed5a6a0 after re-running one flaky test (Test_Cln_shutdown)",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50277898278"
-    },
-    {
-      "t": "2026-12-18T11:38:00Z",
-      "run": "setup",
-      "kind": "pr",
-      "text": "README and setup guides updated for the continuation; clone commands now point at this repository (395d2fa)",
-      "url": "https://github.com/Sticksimsai/peerswap/commit/395d2fa"
-    },
-    {
-      "t": "2026-12-18T11:40:00Z",
-      "run": "setup",
-      "kind": "note",
-      "text": "Scheduled maintenance agent set up. Each run: merge the original team's fixes, check the build, check published advisories and dependencies, triage issues"
-    },
-    {
-      "t": "2026-12-18T11:44:00Z",
-      "run": "setup",
-      "kind": "ci",
-      "text": "CI on 395d2fa: one group failed on the same flaky test (Test_Cln_shutdown); failed jobs re-run",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-18T12:57:05Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "sync",
-      "text": "Compared with the original project: no new commits (both at e3c3ef9 plus this repository's 2 docs commits)",
-      "url": "https://github.com/ElementsProject/peerswap/commits/master"
-    },
-    {
-      "t": "2026-12-18T12:57:15Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "ci",
-      "text": "CI on master passes on 395d2fa (second attempt, after the earlier re-run of failed jobs)",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-18T12:57:25Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "advisory",
-      "text": "Latest original release is still v7.0.2 and is included here; could not load the advisories page this run, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-18T12:57:35Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "deps",
-      "text": "Read go.mod: lnd 0.18.4-beta.rc1, x/crypto 0.23.0, x/net 0.25.0 are behind current releases; no bump proposed because module downloads are blocked here",
-      "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
-    },
-    {
-      "t": "2026-12-18T12:57:45Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "triage",
-      "text": "No open issues; no open pull requests before this run",
-      "url": "https://github.com/Sticksimsai/peerswap/issues"
-    },
-    {
-      "t": "2026-12-18T12:57:55Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "pr",
-      "text": "Opened pull request #1: signet guides now download Go 1.23.4, the version go.mod needs, instead of Go 1.19",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/1"
-    },
-    {
-      "t": "2026-12-18T13:08:21Z",
-      "run": "2026-12-18T12:46Z",
-      "kind": "ci",
-      "text": "Pull request #1: Buf check failed only when posting its summary comment; fixed in the workflow, and all 14 checks now pass (611d174)",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/1"
-    },
-    {
-      "t": "2026-12-18T18:50:10Z",
-      "run": "2026-12-18T18:46Z",
-      "kind": "sync",
-      "text": "Compared with the original project: no new commits (both at e3c3ef9 plus this repository's 2 docs commits)",
-      "url": "https://github.com/ElementsProject/peerswap/commits/master"
-    },
-    {
-      "t": "2026-12-18T18:50:40Z",
-      "run": "2026-12-18T18:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs since the last check",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-18T18:57:30Z",
-      "run": "2026-12-18T18:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded again, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-18T18:57:50Z",
-      "run": "2026-12-18T18:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull request #1 is still open, all 14 checks pass, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/1"
-    },
-    {
-      "t": "2026-12-18T18:58:10Z",
-      "run": "2026-12-18T18:46Z",
-      "kind": "note",
-      "text": "Dependency check skipped (already done today); no new pull request opened this run"
-    },
-    {
-      "t": "2026-12-22T06:54:21Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "sync",
-      "text": "Original project has 2 new commits (8bf5c3b, bbbc495); the first is described by its maintainers as a fix to swap record handling",
-      "url": "https://github.com/ElementsProject/peerswap/commits/master"
-    },
-    {
-      "t": "2026-12-22T06:54:31Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "pr",
-      "text": "Opened pull request #2 to merge the original project's 2 new commits unchanged; no conflicts; needs a human reviewer",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T06:54:41Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-22T06:54:51Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "ci",
-      "text": "Pull request #2: build, unit tests and all 10 integration groups pass; Buf check fails only on posting its comment (fix is in pull request #1)",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T06:55:01Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-22T06:55:11Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "deps",
-      "text": "Read go.mod: lnd is pinned at 0.18.4-beta.rc1 while LND 0.21.x is current; no bump proposed because module downloads are blocked here",
-      "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
-    },
-    {
-      "t": "2026-12-22T06:55:21Z",
-      "run": "2026-12-22T06:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull request #1 is still open and mergeable, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/1"
-    },
-    {
-      "t": "2026-12-22T12:57:22Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "sync",
-      "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T12:57:23Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-22T12:57:24Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "ci",
-      "text": "Pull request #2 (118e350): build, unit tests and all 10 integration groups pass; Buf check still fails only on posting its comment",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T12:57:25Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-22T12:57:26Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pulls"
-    },
-    {
-      "t": "2026-12-22T12:57:27Z",
-      "run": "2026-12-22T12:46Z",
-      "kind": "note",
-      "text": "Dependency check skipped (already done today); no new pull request opened this run"
-    },
-    {
-      "t": "2026-12-22T18:52:12Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "sync",
-      "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T18:52:13Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-22T18:52:14Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "ci",
-      "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; Buf check fails only on posting its comment",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-22T18:52:15Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-22T18:52:16Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pulls"
-    },
-    {
-      "t": "2026-12-22T18:52:17Z",
-      "run": "2026-12-22T18:46Z",
-      "kind": "note",
-      "text": "Dependency check skipped (already done today); no new pull request opened this run"
-    },
-    {
-      "t": "2026-12-23T00:52:31Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "sync",
-      "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-23T00:52:32Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-23T00:52:33Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "ci",
-      "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; only the Buf check fails",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-23T00:52:34Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-23T00:52:35Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "deps",
-      "text": "Read go.mod: lnd pinned at 0.18.4-beta.rc1; LND 0.22.0-beta and Core Lightning v26.12 are out and untested here; no bump (module downloads blocked)",
-      "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
-    },
-    {
-      "t": "2026-12-23T00:52:36Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pulls"
-    },
-    {
-      "t": "2026-12-23T00:52:37Z",
-      "run": "2026-12-23T00:46Z",
-      "kind": "note",
-      "text": "No new pull request opened this run: nothing new to propose beyond open pull requests #1 and #2"
-    },
-    {
-      "t": "2026-12-23T06:52:20Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "sync",
-      "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-23T06:52:21Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "ci",
-      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
-      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
-    },
-    {
-      "t": "2026-12-23T06:52:22Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "ci",
-      "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; only the Buf check fails",
-      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
-    },
-    {
-      "t": "2026-12-23T06:52:23Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "advisory",
-      "text": "Original project's newest tag is still v7.0.2; its advisories and releases pages could not be loaded, so advisories were not checked",
-      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
-    },
-    {
-      "t": "2026-12-23T06:52:24Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "triage",
-      "text": "No open issues; pull requests #1 and #2 are open, unchanged since last run, waiting for the owner's review",
-      "url": "https://github.com/Sticksimsai/peerswap/pulls"
-    },
-    {
-      "t": "2026-12-23T06:52:25Z",
-      "run": "2026-12-23T06:46Z",
-      "kind": "note",
-      "text": "Dependency check skipped (already done today); no new pull request opened this run"
-    }
-  ]
+  {
+   "t": "2026-12-18T10:45:00Z",
+   "run": "setup",
+   "kind": "note",
+   "text": "Project site deployed from the website branch",
+   "url": "https://peerswap-community.onrender.com"
+  },
+  {
+   "t": "2026-12-18T11:28:00Z",
+   "run": "setup",
+   "kind": "sync",
+   "text": "All 11 release tags carried over, v0.2.97 to v7.0.2",
+   "url": "https://github.com/Sticksimsai/peerswap/tags"
+  },
+  {
+   "t": "2026-12-18T11:35:00Z",
+   "run": "setup",
+   "kind": "ci",
+   "text": "Build, unit tests and all 11 integration groups pass on ed5a6a0 after re-running one flaky test (Test_Cln_shutdown)",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50277898278"
+  },
+  {
+   "t": "2026-12-18T11:38:00Z",
+   "run": "setup",
+   "kind": "pr",
+   "text": "README and setup guides updated for the continuation; clone commands now point at this repository (395d2fa)",
+   "url": "https://github.com/Sticksimsai/peerswap/commit/395d2fa"
+  },
+  {
+   "t": "2026-12-18T11:40:00Z",
+   "run": "setup",
+   "kind": "note",
+   "text": "Scheduled maintenance agent set up. Each run: merge the original team's fixes, check the build, check published advisories and dependencies, triage issues"
+  },
+  {
+   "t": "2026-12-18T11:44:00Z",
+   "run": "setup",
+   "kind": "ci",
+   "text": "CI on 395d2fa: one group failed on the same flaky test (Test_Cln_shutdown); failed jobs re-run",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-18T12:57:05Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "sync",
+   "text": "Compared with the original project: no new commits (both at e3c3ef9 plus this repository's 2 docs commits)",
+   "url": "https://github.com/ElementsProject/peerswap/commits/master"
+  },
+  {
+   "t": "2026-12-18T12:57:15Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "ci",
+   "text": "CI on master passes on 395d2fa (second attempt, after the earlier re-run of failed jobs)",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-18T12:57:25Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "advisory",
+   "text": "Latest original release is still v7.0.2 and is included here; could not load the advisories page this run, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-18T12:57:35Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "deps",
+   "text": "Read go.mod: lnd 0.18.4-beta.rc1, x/crypto 0.23.0, x/net 0.25.0 are behind current releases; no bump proposed because module downloads are blocked here",
+   "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
+  },
+  {
+   "t": "2026-12-18T12:57:45Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "triage",
+   "text": "No open issues; no open pull requests before this run",
+   "url": "https://github.com/Sticksimsai/peerswap/issues"
+  },
+  {
+   "t": "2026-12-18T12:57:55Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "pr",
+   "text": "Opened pull request #1: signet guides now download Go 1.23.4, the version go.mod needs, instead of Go 1.19",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/1"
+  },
+  {
+   "t": "2026-12-18T13:08:21Z",
+   "run": "2026-12-18T12:46Z",
+   "kind": "ci",
+   "text": "Pull request #1: Buf check failed only when posting its summary comment; fixed in the workflow, and all 14 checks now pass (611d174)",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/1"
+  },
+  {
+   "t": "2026-12-18T18:50:10Z",
+   "run": "2026-12-18T18:46Z",
+   "kind": "sync",
+   "text": "Compared with the original project: no new commits (both at e3c3ef9 plus this repository's 2 docs commits)",
+   "url": "https://github.com/ElementsProject/peerswap/commits/master"
+  },
+  {
+   "t": "2026-12-18T18:50:40Z",
+   "run": "2026-12-18T18:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs since the last check",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-18T18:57:30Z",
+   "run": "2026-12-18T18:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded again, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-18T18:57:50Z",
+   "run": "2026-12-18T18:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull request #1 is still open, all 14 checks pass, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/1"
+  },
+  {
+   "t": "2026-12-18T18:58:10Z",
+   "run": "2026-12-18T18:46Z",
+   "kind": "note",
+   "text": "Dependency check skipped (already done today); no new pull request opened this run"
+  },
+  {
+   "t": "2026-12-22T06:54:21Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "sync",
+   "text": "Original project has 2 new commits (8bf5c3b, bbbc495); the first is described by its maintainers as a fix to swap record handling",
+   "url": "https://github.com/ElementsProject/peerswap/commits/master"
+  },
+  {
+   "t": "2026-12-22T06:54:31Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "pr",
+   "text": "Opened pull request #2 to merge the original project's 2 new commits unchanged; no conflicts; needs a human reviewer",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T06:54:41Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-22T06:54:51Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "ci",
+   "text": "Pull request #2: build, unit tests and all 10 integration groups pass; Buf check fails only on posting its comment (fix is in pull request #1)",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T06:55:01Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-22T06:55:11Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "deps",
+   "text": "Read go.mod: lnd is pinned at 0.18.4-beta.rc1 while LND 0.21.x is current; no bump proposed because module downloads are blocked here",
+   "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
+  },
+  {
+   "t": "2026-12-22T06:55:21Z",
+   "run": "2026-12-22T06:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull request #1 is still open and mergeable, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/1"
+  },
+  {
+   "t": "2026-12-22T12:57:22Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "sync",
+   "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T12:57:23Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-22T12:57:24Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "ci",
+   "text": "Pull request #2 (118e350): build, unit tests and all 10 integration groups pass; Buf check still fails only on posting its comment",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T12:57:25Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-22T12:57:26Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pulls"
+  },
+  {
+   "t": "2026-12-22T12:57:27Z",
+   "run": "2026-12-22T12:46Z",
+   "kind": "note",
+   "text": "Dependency check skipped (already done today); no new pull request opened this run"
+  },
+  {
+   "t": "2026-12-22T18:52:12Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "sync",
+   "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T18:52:13Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-22T18:52:14Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "ci",
+   "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; Buf check fails only on posting its comment",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-22T18:52:15Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-22T18:52:16Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pulls"
+  },
+  {
+   "t": "2026-12-22T18:52:17Z",
+   "run": "2026-12-22T18:46Z",
+   "kind": "note",
+   "text": "Dependency check skipped (already done today); no new pull request opened this run"
+  },
+  {
+   "t": "2026-12-23T00:52:31Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "sync",
+   "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T00:52:32Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-23T00:52:33Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "ci",
+   "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; only the Buf check fails",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T00:52:34Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest release tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-23T00:52:35Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "deps",
+   "text": "Read go.mod: lnd pinned at 0.18.4-beta.rc1; LND 0.22.0-beta and Core Lightning v26.12 are out and untested here; no bump (module downloads blocked)",
+   "url": "https://github.com/Sticksimsai/peerswap/blob/master/go.mod"
+  },
+  {
+   "t": "2026-12-23T00:52:36Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull requests #1 and #2 are open and mergeable, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pulls"
+  },
+  {
+   "t": "2026-12-23T00:52:37Z",
+   "run": "2026-12-23T00:46Z",
+   "kind": "note",
+   "text": "No new pull request opened this run: nothing new to propose beyond open pull requests #1 and #2"
+  },
+  {
+   "t": "2026-12-23T06:52:20Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "sync",
+   "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T06:52:21Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-23T06:52:22Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "ci",
+   "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; only the Buf check fails",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T06:52:23Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest tag is still v7.0.2; its advisories and releases pages could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-23T06:52:24Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull requests #1 and #2 are open, unchanged since last run, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pulls"
+  },
+  {
+   "t": "2026-12-23T06:52:25Z",
+   "run": "2026-12-23T06:46Z",
+   "kind": "note",
+   "text": "Dependency check skipped (already done today); no new pull request opened this run"
+  },
+  {
+   "t": "2026-12-23T12:57:12Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "sync",
+   "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T12:57:13Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "ci",
+   "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+   "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+  },
+  {
+   "t": "2026-12-23T12:57:14Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "ci",
+   "text": "Pull request #2 (118e350) unchanged: build, unit tests and 10 integration groups pass; only the Buf check fails",
+   "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+  },
+  {
+   "t": "2026-12-23T12:57:15Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "advisory",
+   "text": "Original project's newest tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+   "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+  },
+  {
+   "t": "2026-12-23T12:57:16Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "triage",
+   "text": "No open issues; pull requests #1 and #2 are open, unchanged since last run, waiting for the owner's review",
+   "url": "https://github.com/Sticksimsai/peerswap/pulls"
+  },
+  {
+   "t": "2026-12-23T12:57:17Z",
+   "run": "2026-12-23T12:46Z",
+   "kind": "note",
+   "text": "Dependency check skipped (already done today); no new pull request opened this run"
+  }
+ ]
 }
