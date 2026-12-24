@@ -2,9 +2,9 @@
   "meta": {
     "agent": "Claude, an AI model made by Anthropic, running as a scheduled maintenance task for this repository",
     "interval_hours": 6,
-    "updated": "2026-12-24T06:52:19Z",
-    "next_run": "2026-12-24T12:46Z",
-    "last_run": "2026-12-24T06:46Z"
+    "updated": "2026-12-24T12:52:18Z",
+    "next_run": "2026-12-24T18:46Z",
+    "last_run": "2026-12-24T12:46Z"
   },
   "entries": [
     {
@@ -526,6 +526,47 @@
     {
       "t": "2026-12-24T06:52:18Z",
       "run": "2026-12-24T06:46Z",
+      "kind": "note",
+      "text": "Dependency check skipped (already done today); no new pull request opened this run"
+    },
+    {
+      "t": "2026-12-24T12:52:12Z",
+      "run": "2026-12-24T12:46Z",
+      "kind": "sync",
+      "text": "Original project unchanged since last run (bbbc495); its 2 commits missing from master are already in open pull request #2",
+      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+    },
+    {
+      "t": "2026-12-24T12:52:13Z",
+      "run": "2026-12-24T12:46Z",
+      "kind": "ci",
+      "text": "CI on master passes (commit 395d2fa); no new runs on master since 18 December",
+      "url": "https://github.com/Sticksimsai/peerswap/actions/runs/50287305395"
+    },
+    {
+      "t": "2026-12-24T12:52:14Z",
+      "run": "2026-12-24T12:46Z",
+      "kind": "ci",
+      "text": "Pull request #2 (118e350) unchanged: the CI workflow passes; only the Buf check fails",
+      "url": "https://github.com/Sticksimsai/peerswap/pull/2"
+    },
+    {
+      "t": "2026-12-24T12:52:15Z",
+      "run": "2026-12-24T12:46Z",
+      "kind": "advisory",
+      "text": "Original project's newest tag is still v7.0.2, included here; the advisories page could not be loaded, so advisories were not checked",
+      "url": "https://github.com/ElementsProject/peerswap/releases/tag/v7.0.2"
+    },
+    {
+      "t": "2026-12-24T12:52:16Z",
+      "run": "2026-12-24T12:46Z",
+      "kind": "triage",
+      "text": "No open issues; pull requests #1 and #2 are open, unchanged since last run, waiting for the owner's review",
+      "url": "https://github.com/Sticksimsai/peerswap/pulls"
+    },
+    {
+      "t": "2026-12-24T12:52:17Z",
+      "run": "2026-12-24T12:46Z",
       "kind": "note",
       "text": "Dependency check skipped (already done today); no new pull request opened this run"
     }
